@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Ibrahim 🎂</title>
+  <meta name="description" content="Happy Birthday Ibrahim - a special surprise page" />
+  <style>
+    :root{
+      --bg1: #FDEFF6; /* soft pink */
+      --bg2: #E8F7FF; /* soft blue */
+      --accent1: #FFD39B; /* cake yellow */
+      --accent2: #C3A8FF; /* lilac */
+      --accent3: #8EE4AF; /* mint */
+      --text: #222;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 10px 30px rgba(16,24,40,0.12);
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* Container */
+    .wrap{max-width:1100px;margin:32px auto;padding:20px}
+
+    /* Header / Hero */
+    .hero{
+      display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    }
+    .titleCard{
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.6));
+      backdrop-filter: blur(6px); border-radius:18px;padding:18px; box-shadow:var(--card-shadow);
+      flex:1;min-width:260px;position:relative;overflow:visible
+    }
+
+    .badge{display:inline-block;background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:6px 12px;border-radius:999px;color:#fff;font-weight:600;font-size:13px}
+
+    h1{
+      margin:12px 0 6px;font-size:clamp(26px,5vw,44px);letter-spacing:-0.02em;line-height:1.02
+    }
+    h1 .spark{display:inline-block;transform-origin:center;animation:float 3s ease-in-out infinite}
+
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    p.lead{margin:0;color:#3b3b3b;opacity:0.95}
+
+    /* Action buttons */
+    .actions{display:flex;gap:12px;margin-top:12px}
+    .btn{
+      border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(35,50,100,0.08);
+      transition:transform .18s ease, box-shadow .18s ease; background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#222
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(35,50,100,0.12)}
+    .btn.secondary{background:transparent;border:2px solid rgba(255,255,255,0.35);color:var(--text)}
+
+    /* Balloon container */
+    .balloons{position:relative;width:260px;height:220px;flex:0 0 260px}
+    .balloon{position:absolute;bottom:0;width:60px;height:80px;border-radius:40% 40% 45% 45%;display:flex;align-items:flex-end;justify-content:center}
+    .balloon:before{content:"";width:6px;height:40px;background:rgba(0,0,0,0.08);display:block;margin-bottom: -36px;border-radius:4px}
+    .b1{left:10px;background:linear-gradient(180deg,#FFD9E6,#FFB3D1);animation:balloonA 5s ease-in-out infinite}
+    .b2{left:70px;background:linear-gradient(180deg,#C3A8FF,#A484FF);animation:balloonB 6s ease-in-out infinite}
+    .b3{left:140px;background:linear-gradient(180deg,#8EE4AF,#66D0A8);animation:balloonC 5.6s ease-in-out infinite}
+    .b4{left:200px;background:linear-gradient(180deg,#FFD39B,#FFC373);animation:balloonA 6.4s ease-in-out infinite}
+
+    @keyframes balloonA{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}100%{transform:translateY(0) rotate(-4deg)}}
+    @keyframes balloonB{0%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-22px) rotate(-2deg)}100%{transform:translateY(0) rotate(2deg)}}
+    @keyframes balloonC{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(3deg)}100%{transform:translateY(0) rotate(-2deg)}}
+
+    /* Gallery & Slider */
+    .gallery{margin-top:26px;display:grid;grid-template-columns:1fr;gap:14px}
+    .slider{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.5))}
+    .slides{display:flex;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+    .slide{min-width:100%;display:flex;align-items:center;justify-content:center;padding:18px}
+    .photoCard{width:100%;max-width:880px;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 300px;gap:14px;padding:12px}
+    .photo{background:#fff;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .photo img{width:100%;height:300px;object-fit:cover;display:block}
+    .meta{padding:8px}
+    .meta h3{margin:0 0 6px}
+    .meta p{margin:0;color:#444}
+
+    .controls{position:absolute;bottom:12px;left:12px;display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:999px;background:rgba(0,0,0,0.12);cursor:pointer}
+    .dot.active{background:linear-gradient(90deg,var(--accent2),var(--accent1));box-shadow:0 6px 12px rgba(0,0,0,0.08)}
+
+    /* Cards grid for extra images */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .card{background:var(--glass);border-radius:12px;padding:10px;box-shadow:var(--card-shadow);transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(16,24,40,0.12)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+
+    /* Footer */
+    footer{margin-top:22px;text-align:center;color:#333;opacity:0.85}
+
+    /* Confetti canvas full screen overlay */
+    #confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+    /* Modal for special message */
+    .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.46);z-index:80;opacity:0;visibility:hidden;transition:opacity .2s ease}
+    .modal.open{opacity:1;visibility:visible}
+    .modalCard{background:linear-gradient(180deg,#fff,rgba(255,255,255,0.94));border-radius:18px;padding:22px;max-width:640px;width:94%;box-shadow:0 30px 80px rgba(3,7,18,0.3);text-align:center}
+    .modalCard h2{margin-top:0}
+    .closeX{position:absolute;right:16px;top:12px;font-size:22px;cursor:pointer}
+
+    /* Responsive adjustments */
+    @media (max-width:900px){
+      .photoCard{grid-template-columns:1fr;}
+      .balloons{display:none}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .wrap{padding:12px}
+      .cards{grid-template-columns:1fr}
+      .photo img{height:220px}
+      .badge{font-size:12px;padding:6px 10px}
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <div class="hero">
+      <div class="titleCard">
+        <span class="badge">Surprise for U (: </span>
+        <h1>Happy Birthday, <span class="spark">Ibrahim</span> 🎉</h1>
+        <p class="lead">Two brother, one mind — forever synced. This page is made with ❤️ just for you.</p>
+        <div class="actions">
+          <button class="btn" id="revealBtn">Click to Reveal 🎁</button>
+          <button class="btn secondary" id="playConfetti">Celebrate 🎆</button>
+        </div>
+      </div>
+
+      <div class="balloons" aria-hidden="true">
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+        <div class="balloon b4"></div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="slider" aria-label="Photo slider">
+        <div class="slides" id="slides">
+          <!-- Slide 1 -->
+          <div class="slide">
+            <div class="photoCard">
+              <div class="photo"><img src="photo1.jpg" alt="Ibrahim and you - 1"/></div>
+              <div class="meta">
+                <h3>Our Best Moments</h3>
+                <p>A day filled with many more terrifying fun as a memory</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="slide">
+            <div class="photoCard">
+              <div class="photo"><img src="photo2.jpg" alt="Ibrahim and you - 2"/></div>
+              <div class="meta">
+                <h3>Late-night talks</h3>
+                <p>Two souls, one wavelength — we always get each other.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="slide">
+            <div class="photoCard">
+              <div class="photo"><img src="photo3.jpg" alt="Ibrahim and you - 3"/></div>
+              <div class="meta">
+                <h3>Funny Adventures</h3>
+                <p>Memories that make us laugh nonstop. Keep this memory secret, hehe !</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="controls" id="controls" aria-hidden="false"></div>
+      </div>
+      
+      <span class="sort_text">SOME Highligth</span>
+
+      <div class="cards" id="cards">
+        <div class="card"><img src="photo4.jpg" alt="thumb1"/></div>
+        <div class="card"><img src="photo5.jpg" alt="thumb2"/></div>
+        <div class="card"><img src="photo6.jpg" alt="thumb4"/></div>
+      </div>
+    </div>
+
+    <footer>
+      <small>Made with ❤️ — Love you Bhai  😘<strong>27 September</strong> 🎂</small>
+    </footer>
+  </div>
+
+  <!-- Modal / Reveal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modalCard" role="document">
+      <div class="closeX" id="closeModal">✕</div>
+      <h2>Happy Birthday, Ibrahim 🎂</h2>
+      <p id="specialMessageText">Bhai, tumi amar best friend, Amr moner+mind er shob kichu tomar shathe attach. Happy Birthday! May your dreams come true. — From your brother Naim</p>
+      <p style="margin-top:14px;font-weight:700">Celebrate Button e joto fast click korba toto paper rain hibo (: </p>
+      <div style="margin-top:12px"><button class="btn" id="modalConfetti">Let's celebrate</button></div>
+    </div>
+  </div>
+
+  <!-- Optional background music: change the src to audio/birthday-music.mp3 -->
+  <audio id="bgMusic" src="birthday-music.mp3" loop preload="auto"></audio>
+
+  <script>
+    // Basic slider logic
+    (function(){
+      const slides = document.querySelectorAll('.slide');
+      const slidesWrap = document.getElementById('slides');
+      const controls = document.getElementById('controls');
+      let idx = 0;
+
+      function update(){
+        slidesWrap.style.transform = `translateX(-${idx*100}%)`;
+        Array.from(controls.children).forEach((d,i)=> d.classList.toggle('active', i===idx));
+      }
+
+      // create dots
+      slides.forEach((s,i)=>{
+        const dot = document.createElement('div');dot.className='dot';
+        dot.addEventListener('click',()=>{idx=i;update();});
+        controls.appendChild(dot);
+      });
+      update();
+
+      // auto slide every 5s
+      let auto = setInterval(()=>{ idx = (idx+1)%slides.length; update(); },5000);
+      // pause on hover
+      document.querySelector('.slider').addEventListener('mouseenter', ()=> clearInterval(auto));
+      document.querySelector('.slider').addEventListener('mouseleave', ()=> auto = setInterval(()=>{ idx = (idx+1)%slides.length; update(); },5000));
+
+      // small swipe support (touch)
+      let startX=null; const threshold=40;
+      slidesWrap.addEventListener('touchstart', e=> startX = e.changedTouches[0].clientX);
+      slidesWrap.addEventListener('touchend', e=>{
+        if(startX===null) return; const delta = e.changedTouches[0].clientX - startX;
+        if(delta > threshold){ idx = Math.max(0, idx-1); update(); }
+        else if(delta < -threshold){ idx = Math.min(slides.length-1, idx+1); update(); }
+        startX=null;
+      });
+
+    })();
+
+    // Modal & reveal
+    (function(){
+      const modal = document.getElementById('modal');
+      const revealBtn = document.getElementById('revealBtn');
+      const closeModal = document.getElementById('closeModal');
+      const modalConfetti = document.getElementById('modalConfetti');
+      const bgMusic = document.getElementById('bgMusic');
+
+      function open(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
+      function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+
+      revealBtn.addEventListener('click', ()=>{ open(); try{ bgMusic.play().catch(()=>{}); }catch(e){} });
+      closeModal.addEventListener('click', close);
+      modal.addEventListener('click', (e)=>{ if(e.target===modal) close(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+
+      modalConfetti.addEventListener('click', ()=>{
+        playConfetti();
+        close();
+      });
+
+    })();
+
+    // Confetti canvas simple implementation
+    (function(){
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      let W, H, pieces=[], initialized=false;
+
+      function resize(){ canvas.width = W = window.innerWidth; canvas.height = H = window.innerHeight; }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function rand(min,max){return Math.random()*(max-min)+min}
+
+      function initPieces(count=120){ pieces = []; for(let i=0;i<count;i++){ pieces.push({x:rand(0,W), y:rand(-H,0), r:rand(6,12), vx:rand(-1.2,1.2), vy:rand(1,4), color:`hsl(${Math.floor(rand(0,360))},70%,60%)`, rot:rand(0,360), vr:rand(-6,6)}) } }
+      initPieces(100);
+
+      let running=false;
+      function loop(){ if(!running) return; ctx.clearRect(0,0,W,H); for(const p of pieces){ p.x += p.vx; p.y += p.vy; p.rot += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle = p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.7); ctx.restore(); if(p.y>H+40){ p.y = rand(-200,-20); p.x = rand(0,W); } } requestAnimationFrame(loop); }
+
+      window.playConfetti = function(){ running = true; setTimeout(()=> running=false, 7000); loop(); }
+
+      // Attach to celebrate button
+      document.getElementById('playConfetti').addEventListener('click', ()=>{ playConfetti(); try{ document.getElementById('bgMusic').play().catch(()=>{}); }catch(e){} });
+
+    })();
+
+    // small accessibility tweak: show focus outlines for keyboard users
+    document.body.addEventListener('keydown', function(e){ if(e.key==='Tab') document.body.classList.add('keyboard-nav'); }, {once:true});
+
+  </script>
+</body>
+</html>
